@@ -1,16 +1,23 @@
-# skills.md
-# INSTRUCTIONS: Generate a draft by prompting AI, then manually refine this file.
-# Delete these comments before committing.
+# skills.md — UC-0B Summary That Changes Meaning
 
 skills:
-  - name: [skill_name]
-    description: [One sentence — what does this skill do?]
-    input: [What does it receive? Type and format.]
-    output: [What does it return? Type and format.]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: retrieve_policy
+    description: >
+      Load a .txt policy file and return its content as structured numbered sections.
+      Parses the document into a list of clause objects, each containing clause number,
+      title, and full text content.
+    input:
+      - file_path: string (path to policy_hr_leave.txt)
+    output:
+      - clauses: list of dicts with keys: clause_number, title, content
 
-  - name: [second_skill_name]
-    description: [One sentence]
-    input: [Type and format]
-    output: [Type and format]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: summarize_policy
+    description: >
+      Take structured policy sections and produce a compliant summary preserving all
+      numbered clauses and their obligations. Multi-condition obligations must preserve
+      ALL conditions. Output must never add information not in the source document.
+    input:
+      - clauses: list of clause objects from retrieve_policy
+    output:
+      - summary: string (complete policy summary with all 10 clauses)
+      - flags: list of clause numbers that were quoted verbatim due to meaning loss risk
